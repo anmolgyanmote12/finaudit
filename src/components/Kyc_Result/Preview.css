@@ -1,0 +1,143 @@
+/* Container for the whole preview section */
+.preview-part {
+    display: flex;
+    justify-content: space-between;
+    gap: 5px;
+    height: 100%; /* Ensures the container takes full available height */
+}
+
+/* Style for the preview box */
+.preview-box {
+    flex: 1; /* Takes remaining space */
+    padding: 10px;
+    border: 2px solid #ddd;
+    border-radius: 8px;
+    background-color: #fafafa;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between; /* Ensures the preview title and file preview fit properly */
+}
+
+/* Ensure the file preview area and title have the same height */
+.preview-title {
+    font-size: 18px;
+    font-weight: bold;
+    margin-bottom: 10px;
+    color: #333;
+}
+
+.file-preview {
+    width: 100%;
+    height: calc(100% - 40px); /* Ensure the file preview is not taller than the available height */
+    overflow: auto;
+    position: relative; /* For custom scrollbar */
+}
+
+/* Scrollbar styling */
+.file-preview::-webkit-scrollbar {
+    width: 0.5px;
+}
+
+.file-preview::-webkit-scrollbar-thumb {
+    background-color: #c0c0c0;
+    border-radius: 15px;
+}
+
+.file-preview::-webkit-scrollbar-thumb:hover {
+    background-color: #a0a0a0;
+}
+
+.file-preview::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+/* File Icons Section */
+.file-iconss {
+    flex: 0 0 19%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+    align-items: center;
+    gap: 25px;
+}
+
+.file-icons {
+    text-align: center;
+    cursor: pointer;
+    padding: 10px;
+    border: 2px solid #ccc;
+    border-radius: 10px;
+    transition: all 0.3s ease;
+    width: 100%;
+    max-width: 100px;
+    height: 100px;
+    background-color: #f9f9f9;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.file-icons.active {
+    border: 2px solid #007bff;
+    background-color: #eef6ff;
+}
+
+.file-icons-img {
+    width: 50px;
+    height: 50px;
+    object-fit: cover;
+    border-radius: 5px;
+    margin-bottom: 5px;
+}
+
+.file-icons-name {
+    font-size: 12px;
+    color: #555;
+    word-wrap: break-word;
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 80px;
+    display: block;
+    position: relative;
+}
+
+.file-icons-name:hover {
+    white-space: normal;
+    overflow: visible;
+    text-overflow: unset;
+    position: absolute;
+    background-color: rgba(0, 0, 0, 0.7);
+    color: white;
+    padding: 5px;
+    border-radius: 5px;
+    z-index: 1;
+}
+
+.file-icons:hover {
+    background-color: #f1f1f1;
+    transform: translateY(-5px);
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+    .preview-container {
+        flex-direction: column;
+        gap: 20px; /* Adjust spacing between elements */
+    }
+
+    .file-icons {
+        flex-direction: row;
+        gap: 10px;
+        justify-content: space-between;
+    }
+
+    .preview-box {
+        width: 100%;
+        margin-bottom: 20px;
+    }
+}

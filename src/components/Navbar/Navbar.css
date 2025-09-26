@@ -1,0 +1,30 @@
+.top-navbar {
+    background-color: #4260a5; /* Dark blue */
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    padding: 1rem 2rem;
+    align-items: center;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  }
+  
+  .top-navbar .logo h2 {
+    margin: 0;
+  }
+  
+  .top-navbar .nav-links {
+    display: flex;
+    gap: 2rem;
+  }
+  
+  .top-navbar .nav-links a {
+    text-decoration: none;
+    color: white;
+    font-size: 1.2rem;
+    transition: color 0.3s;
+  }
+  
+  .top-navbar .nav-links a:hover {
+    color: #ffcc00;
+  }
+  

@@ -1,0 +1,493 @@
+.file-upload-wrapper {
+    position: fixed;
+    width: 100vw;
+    height: 100vh;
+    background: #dedef7;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Home Button */
+.file-upload-container .home {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    padding: 5px;
+    border-radius: 7px;
+    z-index: 10;
+}
+
+.file-upload-container .home img {
+    opacity: 0.6; /* Makes the icon transparent initially */
+    transition: opacity 0.3s ease; /* Smooth transition for opacity */
+}
+
+.file-upload-container .home img:hover {
+    opacity: 1; /* Restores full opacity on hover */
+}
+
+
+/* File Upload Container */
+.file-upload-container {
+    position: relative;
+    background: white;
+    box-shadow: 0px 10px 30px rgba(0, 0, 0, 0.15);
+    padding: 70px;
+    width: 100%;
+    height: 95%;
+    max-height: 800px;
+    border-radius: 10px;
+    max-width: 1180px;
+    box-sizing: border-box;
+    text-align: center;
+    border: 2px solid transparent;
+    margin: 0 auto;
+}
+
+/* Decorative Border Elements */
+.file-upload-container::before,
+.file-upload-container::after {
+    content: "";
+    position: absolute;
+    width: 100px;
+    height: 7px;
+    background: #214a69;
+}
+
+.file-upload-container::before {
+    top: -5px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.file-upload-container::after {
+    bottom: -5px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+/* Corner Decorations */
+.corner-decor {
+    position: absolute;
+    width: 90px;
+    height: 90px;
+    border: 2px dashed #214a69;
+    border-radius: 5px;
+}
+
+/* Top-left corner */
+.corner-top-left {
+    top: 0;
+    left: 0; /* Position at top-left */
+    border-right: none; /* Reverse the borders */
+    border-bottom: none;
+}
+
+/* Bottom-right corner */
+.corner-bottom-right {
+    bottom: 0;
+    right: 0; /* Position at bottom-right */
+    border-left: none; /* Reverse the borders */
+    border-top: none;
+}
+
+
+/* Upload Header with Decorative Lines */
+.upload-header {
+    color: #214a69; /* Orange color */
+    font-size: 25px; /* Font size */
+    font-weight: bold; /* Bold text */
+    letter-spacing: 2px; /* Spacing between letters */
+    margin-bottom: 30px; /* Space below the heading */
+    position: relative; /* For positioning pseudo-elements */
+    display: inline-block; /* To contain the pseudo-elements */
+}
+
+.upload-header::before,
+.upload-header::after {
+    content: "---"; /* Dashes on both sides */
+    color: #214a69; /* Orange color */
+    font-weight: bold; /* Bold dashes */
+    font-size: 20px; /* Same font size as the text */
+    position: absolute; /* Position relative to the heading */
+    top: 50%; /* Center vertically */
+    transform: translateY(-50%); /* Fine-tune vertical alignment */
+}
+
+.upload-header::before {
+    left: -35px; /* Position dash to the left */
+}
+
+.upload-header::after {
+    right: -35px; /* Position dash to the right */
+}
+
+.dropzone-wrapper{
+    margin-top: 2%;
+}
+
+/* Dropzone Styling */
+.dropzone {
+    width: 80%; /* Adjust width as needed (you can try smaller percentages) */
+    max-width: 1100px; /* Max width to prevent the dropzone from getting too large */
+    border: 2px dashed #ccc;
+    border-radius: 10px;
+    padding: 45px;
+    text-align: center;
+    cursor: pointer;
+    transition: border-color 0.3s ease, background-color 0.3s ease;
+    margin: 0 auto; /* This will center the dropzone horizontally */
+}
+
+/* Hover state */
+.dropzone:hover {
+    border-color: #214a69;
+    background-color: #ecf1ff;
+}
+
+
+/* Dropzone Content */
+.dropzone-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.dropzone-wrapper.shift-up {
+    transform: translateY(-45px);
+    transition: 0.3s ease-in-out;
+}
+
+.upload-icon {
+    width: 150px;
+    height: 150px;
+    margin-bottom: 12px;
+}
+
+.drag-text {
+    font-weight: bold;
+    color: #444;
+    font-size: 18px;
+}
+
+.browse-text {
+    color: #777;
+    font-size: 14px;
+}
+
+.file-info {
+    color: #214a69;
+    font-size: 12px;
+    margin-top: 10px;
+}
+
+/* File List */
+.file-list {
+    margin-top: 15px;
+    color: #444;
+    font-size: 14px;
+    text-align: left;
+    max-height: 120px;
+    overflow-y: auto;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    background: #f9f9f9;
+}
+
+.file-list li {
+    padding: 5px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.file-list li:last-child {
+    border-bottom: none;
+}
+
+/* Save Button */
+.button-container {
+    margin-top: 20px;
+}
+
+.file-list {
+    list-style: none;
+    padding: 0;
+    margin-top: 20px;
+}
+
+.file-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px;
+    border-bottom: 1px solid #ddd;
+}
+
+.file-grid-wrapper {
+    display: flex;
+    justify-content: center;
+}
+
+.file-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: flex-start; /* Adjust this for grid alignment */
+    max-width: 100%;
+    position: relative; /* Ensure file boxes respect grid boundaries */
+  }
+  
+/* File Box with Circular Progress Indicator */
+.file-box {
+    width: 100px;
+    height: 100px;
+    background: #f9f9f9;
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 10px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+    position: relative;
+    text-align: center;
+    opacity: 0;
+    animation: bounce-and-slide 1.5s ease-out forwards;
+}
+
+.file-icon {
+    width: 40px;
+    height: 40px;
+}
+
+.file-name {
+    font-size: 12px;
+    text-align: center;
+    word-break: break-word;
+}
+
+.file-icon {
+    width: 40px;
+    height: 40px;
+}
+
+.file-name {
+    font-size: 12px;
+    text-align: center;
+    word-break: break-word;
+}
+
+/* Bouncing and Sliding Animation */
+@keyframes bounce-and-slide {
+    0% {
+        transform: scale(0.8) translateX(50%);
+        opacity: 0;
+    }
+    50% {
+        transform: scale(1.2) translateX(-10%);
+        opacity: 1;
+    }
+    100% {
+        transform: scale(1) translateX(0);
+        opacity: 1;
+    }
+}
+
+/* Overlay during Upload */
+.file-box-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(0.7px); /* Improved blur effect */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+}
+
+/* Circular Progress (Active) */
+.circular-progress {
+    position: relative;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: #f0f0f0;
+    border: 4px solid #ddd;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+
+/* Bouncing animation for file boxes */
+@keyframes bounce {
+    0% {
+      transform: scale(0.8);
+      opacity: 0;
+    }
+    50% {
+      transform: scale(1.2);
+      opacity: 1;
+    }
+    100% {
+      transform: scale(1);
+    }
+  }
+  
+  .bounce-animation {
+    animation: bounce 0.6s ease forwards;
+  }
+  
+  .progress-circle {
+    width: 100%;
+    height: 100%;
+    transform: rotate(-90deg);
+  }
+  
+  .circle-background {
+    fill: none;
+    stroke: #ddd;
+    stroke-width: 3;
+  }
+  
+  .circle-progress {
+    fill: none;
+    stroke: linear-gradient(45deg, #ff6600, #ffcc00);;
+    stroke-width: 3;
+    stroke-linecap: round;
+    transition: stroke-dasharray 0.3s ease-in-out;
+  }
+  
+/* Fluid grid and responsive adjustments */
+@media (max-width: 768px) {
+    .file-upload-container {
+        height:50%;
+        width: 95%;
+        padding: 20px;
+    }
+
+    .dropzone-wrapper {
+        padding: 20px;
+    }
+
+    .save-button {
+        width: 100%;
+    }
+}
+
+@media (max-width: 1268px) {
+    .file-upload-container {
+        height:100%;
+        width: 95%;
+        padding: 20px;
+    }
+
+    .dropzone-wrapper {
+        padding: 20px;
+    }
+
+    .save-button {
+        width: 100%;
+    }
+}
+
+@media (max-width: 480px) {
+    .file-upload-container {
+        height: 30%;
+        width: 100%;
+        padding: 15px;
+    }
+
+    .save-button {
+        width: 100%;
+    }
+
+    .dropzone-wrapper {
+        padding: 15px;
+    }
+}
+
+/* Add a class for the "more files" box */
+.file-box.more-files {
+    width: 50px;
+    height: 50px;
+    margin-top: 20px;
+    background-color: #eeeeee;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 100px;
+    font-size: 20px;
+    color: #214a69;
+    font-weight: bold;
+  }
+  
+  .checkmark img {
+    font-size: 45px;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.blurred {
+    filter: blur(5px); /* Adjust the blur level as needed */
+    pointer-events: none; /* This ensures no interaction with the blurred area */
+  }
+  
+  
+  .analyzing-text {
+    position: absolute; /* Positioning above the dropzone */
+    top: 50%; /* Position it vertically centered */
+    left: 50%; /* Center horizontally */
+    transform: translate(-50%, -50%); /* Adjust position to be perfectly centered */
+    font-size: 24px;
+    font-weight: bold;
+    z-index: 10; /* Ensure it appears above the dropzone */
+    animation: fadeIn 2s ease-in-out; /* Fade-in effect for the text */
+    white-space: nowrap; /* Ensure the dots are on the same line */
+    pointer-events: none; /* Ensure "Analyzing" doesn't block interactions */
+    
+    /* Dark blue gradient for the text */
+    background: linear-gradient(to right, #003366, #00509e); /* Darker blue gradient */
+    -webkit-background-clip: text; /* Clip background to text */
+    background-clip: text; /* Support for other browsers */
+    color: transparent; /* Make the actual text color transparent to show the gradient */
+  }
+  
+  
+  @keyframes fadeIn {
+    0% {
+      opacity: 0;
+    }
+    100% {
+      opacity: 1;
+    }
+  }
+  
+  /* Animation for adding dots */
+  @keyframes dotsAnimation {
+    0% {
+      content: ""; /* No dots at the start */
+    }
+    33% {
+      content: "."; /* One dot */
+    }
+    66% {
+      content: ".."; /* Two dots */
+    }
+    100% {
+      content: "..."; /* Three dots */
+    }
+  }
+  
+  /* The ::after pseudo-element will hold the animated dots */
+  .analyzing-text::after {
+    content: ""; /* Initially no dots */
+    animation: dotsAnimation 1.5s steps(4, end) infinite; /* Animate the dots with a loop */
+  }
+  

@@ -1,0 +1,355 @@
+.third-page {
+    margin: 0;
+    font-family: 'Roboto', sans-serif;
+    background-color: #e4e4f7;
+    height: 100vh; /* Make it fill the whole screen */
+    display: flex;
+    flex-direction: column; /* Stack children vertically */
+    overflow: hidden; /* Prevent overflow issues */
+}
+
+.navbar1 {
+    position: fixed; /* Make the navbar fixed */
+    top: 0;
+    width: 100%; /* Reduce navbar width slightly */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px;
+    color: #214a69;
+    z-index: 1000; /* Ensure navbar is on top */
+    margin: 0 auto; /* Center the navbar */
+    border-bottom: 1px solid #c5c5c5; /* Add a thin line at the bottom */
+}
+
+.navbar1-left {
+    display: flex; /* Flex layout for alignment */
+    align-items: center; /* Align vertically */
+    gap: 10px; /* Spacing between back button and title */
+}
+
+.navbar1-left h1 {
+    margin: 0;
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.navbar1-right {
+    display: flex; /* Flex layout for alignment */
+    align-items: center; /* Align vertically */
+    font-size: 25px;
+    margin-right: 0;
+    gap: 20px; /* Space between child elements */
+}
+
+.controls-container1 {
+    display: flex;
+    align-items: center; /* Align vertically */
+    gap: 10px; /* Spacing between elements */
+}
+
+.customize-and-icons {
+    display: flex;
+    align-items: center; /* Align vertically */
+    gap: 15px; /* Space between customize dropdown and search input */
+}
+
+.icon-group {
+    display: flex;
+    gap: 10px;
+}
+
+.customize-container1 {
+    display: flex;
+    align-items: center; /* Align vertically */
+    gap: 10px; /* Space between dropdown and search input */
+}
+
+/* Customize Button */
+.customize-buttons {
+    font-size: 20px;
+    color: #214a69;
+    border: none;
+}
+
+.customize-button:hover {
+    background: linear-gradient(145deg, #218838, #28a745);
+    transform: scale(1.05);
+}
+
+/* Search Input */
+.search-input {
+    padding: 6px 10px;
+    font-size: 14px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    outline: none;
+    transition: border-color 0.3s;
+}
+
+.search-input:focus {
+    border-color: #003366;
+}
+
+/* Dropdown Styling */
+.dropdown {
+    position: relative; /* Keeps dropdown relative to its container */
+    display: inline-block;
+}
+
+.dropdown-content {
+    display: none;
+    position: absolute;
+    background-color: white;
+    min-width: 180px;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+    z-index: 2000; /* Ensure dropdown is above table */
+    border-radius: 5px;
+    overflow: hidden;
+    padding: 8px 0;
+    border: 1px solid #ddd;
+    top: 100%; /* Position below the "Customize" button */
+    left: 0;
+}
+
+.dropdown-content span {
+    padding: 12px 18px;
+    display: block;
+    font-size: 15px;
+    color: #555;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.dropdown-content span:hover {
+    background-color: #f1f1f1;
+}
+
+.dropdown.active .dropdown-content {
+    display: block;
+}
+
+/* General Icon Button Styling */
+.icon-button {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 16px;
+    padding: 5px;
+    transition: color 0.3s ease;
+}
+
+/* Main Content */
+.third-page-content {
+    padding: 50px 3px 20px;
+    background-color: #dedef7;
+    min-height: 670px;
+    width: 100%; /* Make sure the container is full width */
+    overflow: auto;
+}
+
+/* Ensure the dropdown doesn't overlap with the table header */
+.third-page-content {
+    padding-top: 75px; /* Add enough space above the table if necessary */
+}
+
+/* Table Styling */
+.data-table {
+    width: 100%;
+    margin-top: 15px;
+    border-collapse: collapse; /* Ensure borders do not have spacing between them */
+    max-height: 545px;  /* Set a max-height for the table */
+    overflow-y: auto;  /* Enable scrolling for table body */
+    background-color: rgba(242, 240, 239, 0.8);
+    border-radius: 12px;
+    transition: transform 0.3s ease-in-out;
+    display: block;  /* Make the table a block to allow scrolling for tbody */
+    border: 1px solid #d1d1d1; /* Outer border for the table */
+    box-shadow: 0px 10px 15px rgba(0, 0, 0, 0.2); /* Soft shadow to give depth */
+}
+
+/* Ensure both thead and tbody stretch to the same width as the table */
+thead,
+tbody {
+    display: block;  /* Makes sure both thead and tbody are blocks and can scroll independently */
+    width: 100%;
+}
+
+/* For sticky headers with more transparency and 3D effect */
+thead {
+    position: sticky;
+    top: 0;
+    background-color: #214a69; /* More transparent whitish background */
+    color: #fff;  /* Dark text for visibility */
+    z-index: 1;
+    box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.2),  /* Light shadow below */
+                0px -4px 6px rgba(255, 255, 255, 0.2); /* Highlight from top for 3D effect */
+    font-weight: bold;
+    font-size: 16px;
+}
+
+/* Allow tbody to scroll while maintaining the width of the entire table */
+tbody {
+    display: block;
+    max-height: 545px;  /* Optional: you can adjust the max-height of tbody */
+    width: 100%;
+}
+
+/* Individual rows in the table body */
+tr {
+    display: table;
+    width: 100%;
+    table-layout: fixed; /* Ensures that each row inside tbody will have the same width as the table */
+    border-bottom: 1px solid #d1d1d1; /* Add a horizontal border between rows */
+    transition: background-color 0.3s ease; /* Smooth transition on hover */
+}
+
+/* Row hover effect for better interactivity */
+tr:hover {
+    background-color: rgba(0, 51, 102, 0.05); /* Light blue hover effect */
+    box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1); /* Add subtle shadow on hover */
+}
+
+/* Ensure th and td have consistent sizes */
+th, td {
+    width: auto;
+    padding: 16px;
+    text-align: center;
+    font-size: 14px;
+    border: 1px solid #d1d1d1; /* Add vertical and horizontal borders for grid lines */
+    transition: all 0.3s ease; /* Smooth transition for all styles */
+}
+
+/* Reset the width of the first column and subsequent ones to spread equally across the table */
+th, td {
+    width: 20%;
+}
+
+td {
+    color: #333;
+    cursor: pointer;
+}
+
+/* Specific width for the "Extracted MICR" column */
+.data-table th:nth-child(5),
+.data-table td:nth-child(5) {
+    width: 25%; /* Increase the width of the Extracted MICR column */
+    word-wrap: break-word; /* Ensure long text breaks to the next line if needed */
+    text-align: center; /* Keep the text centered */
+}
+
+/* Specific width for the "Transaction Code" column */
+.data-table th:nth-child(7),
+.data-table td:nth-child(7) {
+    width: 10%; /* Decrease the width of the Transaction Code column */
+    text-align: center;
+
+}
+
+.data-table th:nth-child(4),
+.data-table td:nth-child(4) {
+    width: 25%; /* Increase the width of the Extracted MICR column */
+    word-wrap: break-word; /* Ensure long text breaks to the next line if needed */
+    text-align: center; /* Keep the text centered */
+}
+
+/* Reset the width of other columns to distribute space */
+.data-table th:not(:nth-child(5)):not(:nth-child(7)),
+.data-table td:not(:nth-child(5)):not(:nth-child(7)) {
+    width: auto; /* Allow other columns to auto-adjust */
+}
+
+/* The following section ensures smooth scrolling */
+.data-table::-webkit-scrollbar {
+    width: 0.5px; /* Adjust the width of the scrollbar */
+}
+
+.data-table::-webkit-scrollbar-thumb {
+    background-color: #c0c0c0; /* Light gray scrollbar handle */
+    border-radius: 15px;
+}
+
+.data-table::-webkit-scrollbar-thumb:hover {
+    background-color: #a0a0a0;
+}
+
+.data-table::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+
+/* Remove white space above the header */
+.third-page-content {
+    margin-top: 0; /* Ensures no top margin above the table */
+}
+
+/* Add some styling for the icon buttons */
+.icon-button {
+    background: none;
+    border: none;
+    cursor: pointer;
+    outline: none;
+}
+
+.search-input {
+    padding: 5px 10px;
+    font-size: 14px;
+    margin-right: 10px;
+}
+
+.icon-group button {
+    margin: 0;
+    padding: 10px;
+}
+
+/* Loading spinner */
+.loading-icon {
+    display: flex;
+    justify-content: center;
+    margin-top: 20px;
+}
+
+/* Modal */
+.modal-body {
+    padding: 30px;
+    background-color: #f8f9fa;
+    border-radius: 8px;
+}
+
+.modal-image {
+    max-width: 100%;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.modal-backdrop.show {
+    background-color: transparent;
+    opacity: 0;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .header-row {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .header-row h2 {
+        margin-bottom: 10px;
+        text-align: left;
+    }
+
+    .customize-container {
+        justify-content: space-between;
+    }
+
+    .data-table th, .data-table td {
+        font-size: 14px;
+        padding: 10px 12px;
+    }
+
+    .customize-button {
+        font-size: 14px;
+        padding: 8px 14px;
+    }
+}

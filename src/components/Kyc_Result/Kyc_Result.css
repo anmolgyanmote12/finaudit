@@ -1,0 +1,354 @@
+/* General Layout */
+.third-page {
+    margin: 0;
+    font-family: 'Roboto', sans-serif;
+    background-color: #e4e4f7;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+/* Navbar */
+.navbar1 {
+    position: fixed;
+    background-color: #dedef7;
+    top: 0;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px;
+    color: #214a69;
+    z-index: 1000;
+    border-bottom: 1px solid #c5c5c5;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.navbar1-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.navbar1-left h1 {
+    margin: 0;
+    font-size: 24px;
+    font-weight: bold;
+    color: #214a69;
+}
+
+.navbar1-right {
+    display: flex;
+    align-items: center;
+    font-size: 25px;
+    gap: 20px;
+}
+
+/* Controls & Customization */
+.controls-container1 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.customize-and-icons {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.icon-group {
+    display: flex;
+    gap: 10px;
+}
+
+.customize-container1 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.customize-buttons {
+    font-size: 20px;
+    color: #214a69;
+    border: none;
+    transition: color 0.3s ease;
+    background: none;
+    cursor: pointer;
+}
+
+.customize-buttons:hover {
+    color: #003366;
+}
+
+/* Search Bar */
+.search-input {
+    padding: 8px 12px;
+    font-size: 14px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    transition: border-color 0.3s ease;
+}
+
+.search-input:focus {
+    border-color: #003366;
+    outline: none;
+}
+
+/* Dropdown */
+.dropdown {
+    position: relative;
+    display: inline-block;
+    cursor: pointer;
+}
+
+.dropdown-content {
+    display: none;
+    position: absolute;
+    background-color: white;
+    min-width: 160px;
+    box-shadow: 0px 8px 16px rgba(0, 0, 0, 0.2);
+    padding: 5px;
+    z-index: 1;
+    border-radius: 5px;
+}
+
+.dropdown.active .dropdown-content {
+    display: block;
+}
+
+.dropdown-content span {
+    display: block;
+    padding: 10px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: background-color 0.3s ease;
+}
+
+.dropdown-content span:hover {
+    background-color: #f1f1f1;
+}
+
+/* Second Part Container */
+.second-part {
+    display: flex;
+    flex-grow: 1;
+    height: calc(100vh - 70px);
+    border: 1px solid #d1d8e0;
+    border-radius: 12px;
+    margin: 3px;
+    margin-top: 5px;
+    padding: 7px;
+    background-color: #f0f2f9;
+    max-width: 100%;
+    box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+}
+
+/* Previewer Section */
+.previewer {
+    width: 50%;
+    min-width: 300px;
+    border-radius: 10px;
+    overflow: auto;
+    transition: width 0.3s ease-in-out, box-shadow 0.3s ease;
+}
+
+/* Preview Thumbnail */
+.preview-thumbnail {
+    width: 100px;
+    height: 100px;
+    border-radius: 5px;
+    object-fit: cover;
+    border: 1px solid #ddd;
+    cursor: pointer;
+    transition: opacity 0.3s ease;
+}
+
+.preview-thumbnail:hover {
+    opacity: 0.8;
+}
+
+/* Preview Container */
+.preview-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    justify-content: flex-start;
+}
+
+/* Preview Information */
+.preview-info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    font-size: 14px;
+    color: #333;
+    line-height: 1.5;
+}
+
+.preview-info p {
+    margin: 5px 0;
+}
+
+/* The following section ensures smooth scrolling */
+.previewer::-webkit-scrollbar {
+    width: 0.5px; /* Adjust the width of the scrollbar */
+}
+
+.previewer::-webkit-scrollbar-thumb {
+    background-color: #c0c0c0; /* Light gray scrollbar handle */
+    border-radius: 15px;
+}
+
+.previewer::-webkit-scrollbar-thumb:hover {
+    background-color: #a0a0a0;
+}
+
+.previewer::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.resizer {
+    width: 1px;
+    background: #ccc;
+    cursor: ew-resize;
+    z-index: 10; /* Make sure it is on top of other elements */
+    position: relative;
+    user-select: none;
+}
+
+.resizer:hover {
+    background: #888;
+}
+
+/* Heading Style */
+.heading {
+    font-size: 23px;
+    margin-top: 5px;
+    font-weight: 700;
+    color: #214a69;
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+/* Table Data Section */
+.table-data {
+    flex-grow: 1;
+    border-radius: 10px;
+    padding: 15px;
+    overflow: auto;
+    box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
+    transition: box-shadow 0.3s ease;
+}
+
+/* Table Styling */
+.table-data {
+    padding: 10px;
+    border-radius: 7px;
+    background-color: #FAF9F6;
+    overflow: auto;
+    width: 100%;
+    height: 99%;
+}
+
+.table-data::-webkit-scrollbar {
+    width: 0.5px; /* Adjust the width of the scrollbar */
+}
+
+.table-data::-webkit-scrollbar-thumb {
+    background-color: #c0c0c0; /* Light gray scrollbar handle */
+    border-radius: 15px;
+}
+
+.table-data::-webkit-scrollbar-thumb:hover {
+    background-color: #a0a0a0;
+}
+
+.table-data::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+/* Table Row Styling */
+.table-row {
+    display: flex;
+    flex-direction: column; /* Align items vertically */
+    padding: 5px;
+    border-bottom: 1px solid #e0e5ff; /* Light border to separate rows */
+    border-radius: 8px;
+    transition: background 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
+}
+
+/* Last Row */
+.table-row:last-child {
+    border-bottom: none;
+}
+
+/* Text Styling */
+.table-row div {
+    display: flex;
+    justify-content: space-between; /* Create space between label and value */
+    padding: 8px 0;
+    font-size: 15px; /* Slightly larger font size for better readability */
+    color: #3c4858; /* Softer text color */
+    border-bottom: 1px solid #e0e5ff; /* Grid lines between label-value pairs */
+}
+
+/* Key Label Styling */
+.table-row div strong {
+    font-weight: 700;
+    color: #214a69; /* Stronger color for key labels */
+}
+
+/* Add some padding on the first and last div in each row */
+.table-row div:first-child,
+.table-row div:last-child {
+    padding-top: 10px;
+    padding-bottom: 10px;
+}
+
+/* Responsive Design */
+@media (max-width: 900px) {
+    .second-part {
+        flex-direction: column;
+    }
+    
+    .previewer {
+        width: 100%;
+        border-right: none;
+        margin-bottom: 10px;
+    }
+    
+    .table-data {
+        width: 100%;
+    }
+}
+
+@media (max-width: 600px) {
+    .navbar1 {
+        flex-direction: column;
+        padding: 10px;
+        text-align: center;
+    }
+
+    .navbar1-right {
+        font-size: 20px;
+        gap: 10px;
+    }
+
+    .search-input {
+        width: 100%;
+    }
+
+    .preview-container {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .preview-thumbnail {
+        width: 80px;
+        height: 80px;
+    }
+}

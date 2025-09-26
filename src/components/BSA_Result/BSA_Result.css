@@ -1,0 +1,739 @@
+.third-page {
+    margin: 0;
+    font-family: 'Roboto', sans-serif;
+    background-color: #e4e4f7;
+    height: 100vh; /* Make it fill the whole screen */
+    display: flex;
+    flex-direction: column; /* Stack children vertically */
+    overflow: hidden; /* Prevent overflow issues */
+}
+
+.navbar1 {
+    position: fixed; /* Make the navbar fixed */
+    top: 0;
+    width: 100%; /* Reduce navbar width slightly */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px;
+    color: #214a69;
+    z-index: 1000; /* Ensure navbar is on top */
+    margin: 0 auto; /* Center the navbar */
+    border-bottom: 1px solid #c5c5c5; /* Add a thin line at the bottom */
+}
+
+.navbar1-left {
+    display: flex; /* Flex layout for alignment */
+    align-items: center; /* Align vertically */
+    gap: 10px; /* Spacing between back button and title */
+}
+
+.navbar1-left h1 {
+    margin: 0;
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.navbar1-right {
+    display: flex; /* Flex layout for alignment */
+    align-items: center; /* Align vertically */
+    font-size: 25px;
+    margin-right: 0;
+    gap: 20px; /* Space between child elements */
+}
+
+.controls-container1 {
+    display: flex;
+    align-items: center; /* Align vertically */
+    gap: 10px; /* Spacing between elements */
+}
+
+.customize-and-icons {
+    display: flex;
+    align-items: center; /* Align vertically */
+    gap: 15px; /* Space between customize dropdown and search input */
+}
+
+.icon-group {
+    display: flex;
+    gap: 10px;
+}
+
+.customize-container1 {
+    display: flex;
+    align-items: center; /* Align vertically */
+    gap: 10px; /* Space between dropdown and search input */
+}
+
+/* Customize Button */
+.customize-buttons {
+    font-size: 20px;
+    color: #214a69;
+    border: none;
+}
+
+.customize-button:hover {
+    background: linear-gradient(145deg, #218838, #28a745);
+    transform: scale(1.05);
+}
+
+/* Search Input */
+.search-input {
+    padding: 6px 10px;
+    font-size: 14px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    outline: none;
+    transition: border-color 0.3s;
+}
+
+.search-input:focus {
+    border-color: #003366;
+}
+
+/* Dropdown Styling */
+.dropdown {
+    position: relative; /* Keeps dropdown relative to its container */
+    display: inline-block;
+}
+
+.dropdown-content {
+    display: none;
+    position: absolute;
+    background-color: white;
+    min-width: 180px;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+    z-index: 2000; /* Ensure dropdown is above table */
+    border-radius: 5px;
+    overflow: hidden;
+    padding: 8px 0;
+    border: 1px solid #ddd;
+    top: 100%; /* Position below the "Customize" button */
+    left: 0;
+}
+
+.dropdown-content span {
+    padding: 12px 18px;
+    display: block;
+    font-size: 15px;
+    color: #555;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.dropdown-content span:hover {
+    background-color: #f1f1f1;
+}
+
+.dropdown.active .dropdown-content {
+    display: block;
+}
+
+/* Main Content */
+.third-page-content {
+    padding: 70px 3px 20px;
+    background-color: #dedef7;
+    min-height: 670px;
+    width: 100%; /* Make sure the container is full width */
+    overflow: auto;
+}
+
+/* Table Styling */
+.data-table1 {
+    width: 100%;
+    margin-top: 1px;
+    word-wrap: break-word;
+    border-collapse: collapse; /* Ensure borders do not have spacing between them */
+    max-height: 559px;  /* Set a max-height for the table */
+    background-color: rgba(242, 240, 239, 0.8);
+    overflow-y: auto;  /* Enable scrolling for table body */
+    border-radius: 12px;
+    transition: transform 0.3s ease-in-out;
+    display: block;  /* Make the table a block to allow scrolling for tbody */
+    border: 1px solid #d1d1d1; /* Outer border for the table */
+    box-shadow: 0px 10px 15px rgba(0, 0, 0, 0.2); /* Soft shadow to give depth */
+}
+
+/* Ensure both thead and tbody stretch to the same width as the table */
+thead,
+tbody {
+    display: block;  /* Makes sure both thead and tbody are blocks and can scroll independently */
+    width: 100%;
+}
+
+/* For sticky headers with more transparency and 3D effect */
+thead {
+    position: sticky;
+    top: 0;
+    background-color: #214a69; /* More transparent whitish background */
+    color: #fff;  /* Dark text for visibility */
+    z-index: 1;
+    box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.2),  /* Light shadow below */
+                0px -4px 6px rgba(255, 255, 255, 0.2); /* Highlight from top for 3D effect */
+    font-weight: bold;
+    font-size: 16px;
+}
+
+/* Allow tbody to scroll while maintaining the width of the entire table */
+tbody {
+    display: block;
+    max-height: 600px;  /* Optional: you can adjust the max-height of tbody */
+    width: 100%;
+     
+}
+
+/* Individual rows in the table body */
+tr {
+    display: table;
+    width: 100%;
+    table-layout: fixed; /* Ensures that each row inside tbody will have the same width as the table */
+    border-bottom: 1px solid #d1d1d1; /* Add a horizontal border between rows */
+    transition: background-color 0.3s ease; /* Smooth transition on hover */
+}
+
+/* Row hover effect for better interactivity */
+tr:hover {
+    background-color: rgba(0, 51, 102, 0.05); /* Light blue hover effect */
+    box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1); /* Add subtle shadow on hover */
+}
+
+/* Ensure th and td have consistent sizes */
+th, td {
+    width: auto;
+    padding: 16px;
+    text-align: center;
+    font-size: 14px;
+    border: 1px solid #d1d1d1; /* Add vertical and horizontal borders for grid lines */
+    transition: all 0.3s ease; /* Smooth transition for all styles */
+}
+
+/* Reset the width of the first column and subsequent ones to spread equally across the table */
+th, td {
+    width: 20%;
+}
+
+td {
+    color: #333;
+    cursor: pointer;
+}
+
+/* Specific width for the "Sr. No" column */
+.sl-number-header,
+.sl-number {
+    width: 5%; /* Adjust as needed */
+    text-align: center; /* Center align text for better appearance */
+}
+
+/* Reset the width of other columns to distribute space */
+.data-table1 th:not(.sl-number-header),
+.data-table1 td:not(.sl-number) {
+    width: auto;
+}
+
+/* The following section ensures smooth scrolling */
+.data-table1::-webkit-scrollbar {
+    width: 0.5px; /* Adjust the width of the scrollbar */
+}
+
+.data-table1::-webkit-scrollbar-thumb {
+    background-color: #c0c0c0; /* Light gray scrollbar handle */
+    border-radius: 15px;
+}
+
+.data-table1::-webkit-scrollbar-thumb:hover {
+    background-color: #a0a0a0;
+}
+
+.data-table1::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.wrap-text {
+    white-space: normal;
+    word-wrap: break-word;
+    max-width: 200px; /* Adjust width as needed */
+}
+
+/* Remove white space above the header */
+.third-page-content {
+    margin-top: 0; /* Ensures no top margin above the table */
+}
+
+
+/* Add some styling for the icon buttons */
+.icon-button {
+    background: none;
+    border: none;
+    cursor: pointer;
+    outline: none;
+}
+
+.search-input {
+    padding: 5px 10px;
+    font-size: 14px;
+    margin-right: 10px;
+}
+
+.icon-group button {
+    margin: 0;
+    padding: 10px;
+}
+
+/* Loading spinner */
+.loading-icon {
+    display: flex;
+    justify-content: center;
+    margin-top: 20px;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .header-row {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .header-row h2 {
+        margin-bottom: 10px;
+        text-align: left;
+    }
+
+    .customize-container {
+        justify-content: space-between;
+    }
+
+    .data-table th, .data-table td {
+        font-size: 14px;
+        padding: 10px 12px;
+    }
+
+    .customize-button {
+        font-size: 14px;
+        padding: 8px 14px;
+    }
+}
+
+/* Basic styling for the PDF viewer and table layout */
+.split-container {
+    display: flex;
+    height: 100%;
+    transition: all 0.2s ease-in-out; /* Make the resizing smooth */
+}
+
+.pdf-viewer {
+    overflow: hidden;
+    width: 50%;
+    border-right: 2px solid #ddd;
+    padding: 10px;
+    transition: width 0.2s ease-in-out; /* Smooth transition on width */
+}
+
+.table-container {
+    overflow: auto;
+    width: 50%;
+    padding: 10px;
+    transition: width 0.2s ease-in-out; /* Smooth transition on width */
+}
+
+.resizer {
+    width: 1px;
+    background: #ccc;
+    cursor: ew-resize;
+    z-index: 10; /* Make sure it is on top of other elements */
+    position: relative;
+    user-select: none;
+}
+
+.resizer:hover {
+    background: #888;
+}
+
+
+/* Floating Analyze Button */
+.analyzingg-button {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background-color: #214a69;
+    color: white;
+    border: none;
+    padding: 15px;
+    border-radius: 50%;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    cursor: pointer;
+    transition: transform 0.2s ease-in-out, background 0.3s;
+}
+
+.analyzingg-button:hover {
+    transform: scale(1.1);
+    background-color: #173852;
+}
+
+/* Analyzer Popup */
+.analyzingg-popup {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(5px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+
+/* Analyzer Content */
+.analyzingg-content {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    width: 50%;
+    max-width: 600px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    text-align: center;
+    animation: fadeIn 0.3s ease-in-out;
+}
+
+/* Title */
+.analyzingg-content h2 {
+    margin-bottom: 10px;
+    font-size: 24px;
+    color: #214a69;
+}
+
+/* Match Percentage */
+.analyzingg-content p {
+    font-size: 18px;
+    font-weight: bold;
+    color: #333;
+    margin-bottom: 15px;
+}
+
+/* Lists for Matched & Unmatched Entries */
+.analyzingg-content h3 {
+    margin-top: 15px;
+    font-size: 20px;
+    color: #214a69;
+    border-bottom: 2px solid #214a69;
+    padding-bottom: 5px;
+}
+
+.analyzingg-content ul {
+    list-style: none;
+    padding: 0;
+    max-height: 150px;
+    overflow-y: auto;
+}
+
+.analyzingg-content ul li {
+    background: #f8f9fa;
+    margin: 5px 0;
+    padding: 8px;
+    border-radius: 5px;
+    font-size: 16px;
+}
+
+/* Close Button */
+.analyzingg-content button {
+    margin-top: 15px;
+    background: #214a69;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.analyzingg-content button:hover {
+    background: #173852;
+}
+
+/* Smooth Fade-In Animation */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+.dashboard-wrapper {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: white;
+    z-index: 1100;
+}
+
+.back-to-analysis-btn {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    z-index: 1200;
+    padding: 4px; /* Reduced padding for a smaller button */
+    font-size: 14px; /* Slightly smaller font size */
+    background: red; /* Solid red background */
+    color: white; /* White cross color */
+    border: none;
+    border-radius: 50%; /* Circular button */
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 30px; /* Smaller width */
+    height: 30px; /* Smaller height */
+    box-shadow: 0 3px 5px rgba(0, 0, 0, 0.1); /* Subtle shadow for depth */
+    transition: all 0.3s ease; /* Smooth transition for hover effect */
+}
+
+.close-icon {
+    font-size: 16px; /* Smaller font size for the cross */
+    font-weight: bold;
+}
+
+.back-to-analysis-btn:hover {
+    background: #e74c3c; /* Slightly darker red on hover */
+    transform: scale(1.1); /* Slight scale effect to make the button pop */
+    box-shadow: 0 5px 7px rgba(0, 0, 0, 0.2); /* Increase shadow on hover */
+}
+
+.back-to-analysis-btn:focus {
+    outline: none; /* Remove outline when button is focused */
+}
+/* PDF Selector Container */
+.pdf-selector-container {
+  margin-right: 10px;
+  position: relative;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+/* Dropdown Toggle Button */
+.pdf-dropdown {
+  display: flex;
+  align-items: center;
+  background-color: #f9fafb;
+  border: 1px solid #ccd0d5;
+  border-radius: 4px;
+  padding: 6px 10px;
+  cursor: pointer;
+  min-width: 160px;
+  font-size: 13px;
+  transition: all 0.2s ease;
+  position: relative;
+}
+
+.pdf-dropdown:hover {
+  background-color: #eef1f4;
+  border-color: #1f3e5a;
+}
+
+/* Active state */
+.pdf-dropdown.active {
+  background-color: #1f3e5a;
+  color: #fff;
+  border-color: #1f3e5a;
+}
+
+.pdf-dropdown.active .customize-buttons {
+  color: #fff;
+}
+
+/* Selected PDF name */
+.current-pdf-name {
+  margin-left: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 130px;
+}
+
+/* Dropdown menu */
+.pdf-dropdown .dropdown-content {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background-color: #fff;
+  border: 1px solid #ccd0d5;
+  border-radius: 4px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  z-index: 999;
+  max-height: 250px;
+  overflow-y: auto;
+  margin-top: 4px;
+  display: none;
+}
+
+/* Show dropdown when active */
+.pdf-dropdown.active .dropdown-content {
+  display: block;
+}
+
+/* Each option */
+.pdf-dropdown .dropdown-content span {
+  display: block;
+  padding: 8px 10px;
+  cursor: pointer;
+  font-size: 13px;
+  border-bottom: 1px solid #f1f3f4;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: background-color 0.2s ease;
+}
+
+.pdf-dropdown .dropdown-content span:last-child {
+  border-bottom: none;
+}
+
+.pdf-dropdown .dropdown-content span:hover {
+  background-color: #f0f2f5;
+}
+
+/* Dashboard wrapper styles */
+.dashboard-wrapper {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    overflow: hidden;
+}
+
+.back-to-analysis-btn {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background: rgba(33, 74, 105, 0.9);
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    font-size: 24px;
+    cursor: pointer;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+}
+
+.back-to-analysis-btn:hover {
+    background: rgba(33, 74, 105, 1);
+    transform: scale(1.1);
+}
+
+.close-icon {
+    line-height: 1;
+    font-weight: normal;
+}
+
+/* Analyze button styles */
+.analyze-button {
+    background: linear-gradient(135deg, #214a69 0%, #2c5f7a 100%);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 15px;
+    margin-right: 10px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.analyze-button:hover {
+    background: linear-gradient(135deg, #1a3952 0%, #245063 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(33, 74, 105, 0.3);
+}
+
+/* Responsive design for smaller screens */
+@media (max-width: 768px) {
+    .pdf-dropdown {
+        min-width: 150px;
+    }
+    
+    .current-pdf-name {
+        max-width: 100px;
+    }
+    
+    .navbar1-left h1 span {
+        display: none;
+    }
+}
+
+/* Custom scrollbar for dropdown */
+.pdf-dropdown .dropdown-content::-webkit-scrollbar {
+    width: 6px;
+}
+
+.pdf-dropdown .dropdown-content::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 3px;
+}
+
+.pdf-dropdown .dropdown-content::-webkit-scrollbar-thumb {
+    background: #c1c1c1;
+    border-radius: 3px;
+}
+
+.pdf-dropdown .dropdown-content::-webkit-scrollbar-thumb:hover {
+    background: #a8a8a8;
+}
+
+/* Loading indicator for PDF processing */
+.pdf-loading-indicator {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    color: #666;
+    font-style: italic;
+}
+
+/* Success/Error indicators in dropdown */
+.pdf-status-success {
+    color: #28a745;
+    font-weight: bold;
+}
+
+.pdf-status-error {
+    color: #dc3545;
+    font-weight: bold;
+}
+
+/* Enhanced file upload area for multiple PDFs */
+.dropzone .browse-text {
+    font-size: 14px;
+    color: #666;
+    margin-top: 5px;
+}
+
+.file-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.more-files {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #f8f9fa;
+    border: 2px dashed #dee2e6;
+    border-radius: 8px;
+    color: #666;
+    font-weight: 500;
+}

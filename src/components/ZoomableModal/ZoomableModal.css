@@ -1,0 +1,51 @@
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5); /* Slight transparency for background */
+    z-index: 1000;
+    display: flex; /* Center modal content */
+    justify-content: center;
+    align-items: center;
+    pointer-events: none; /* Allow interaction with table */
+}
+
+.modal-content {
+    position: relative; /* To place the close button and resize handle inside */
+    background: #ecf0f1; /* Dark background color for better contrast */
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+    transition: width 0.2s ease, height 0.2s ease;
+    cursor: grab; /* Indicate draggable content */
+    pointer-events: all; /* Allow interaction with modal */
+    padding: 10px; /* Added padding for spacing */
+    display: inline-block;
+    max-width: 90%; /* Optional, to limit max width */
+    max-height: 90%; /* Optional, to limit max height */
+}
+
+
+.close {
+    position: absolute;
+    top: -15px; /* Move the button above the modal */
+    right: -15px; /* Move the button outside */
+    background: none;
+    border: none;
+    color: #fff;
+    font-size: 24px;
+    cursor: pointer;
+    z-index: 1001; /* To make sure the button is on top of the modal */
+}
+
+.resize-handle {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 20px;
+    height: 20px;
+    cursor: se-resize;
+    background: rgba(0, 0, 0, 0.5);
+}
+
